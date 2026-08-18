@@ -6,61 +6,57 @@ All notable changes to Nudge will be documented in this file.
 ## [1.0.6] — 2026-08-17
 
 ### Added
-- **macOS auto-update entries** — `updater.json` now carries `darwin-x86_64` and `darwin-aarch64` platforms alongside Windows, so Mac installs receive in-app updates.
+- **macOS auto-updates** — Mac installs now receive in-app updates just like Windows, with no need to re-download from the website.
 
 ### Fixed
-- **License randomly showing "Trial Expired" on macOS** — the trial/license machine fingerprint was built from the network-derived hostname, which macOS rewrites across networks (e.g. `MacBook-Pro.local` → `MacBook-Pro-2.local`). When it churned, the license seal failed fingerprint verification and the app fell back to an expired trial, forcing users to re-enter their license key (and burning Lemon Squeezy activations, since each activation used the volatile hostname as `instance_name`).
-  - macOS fingerprint now uses the stable hardware UUID (`sysctl kern.hostuuid`, fallback `kern.uuid`) plus `USER`, so it survives network changes and reboots.
-  - Self-consistent seals signed under an older fingerprint are now migrated to the current fingerprint automatically (license and trial state preserved); tampered seals still expire.
-  - Lemon Squeezy `instance_name` now uses the same stable identifier, so re-entering a key no longer consumes extra activation instances.
-  - 4 new unit tests cover churn migration and tamper rejection.
+- **License randomly showing "Trial Expired" on macOS** — Nudge identified your device by its network name, which macOS rewrites across networks (e.g. `MacBook-Pro.local` → `MacBook-Pro-2.local`). When it changed, Nudge forgot the device was licensed and fell back to an expired trial, forcing you to re-enter your license key. Nudge now uses a stable hardware identity that survives network changes and reboots, and existing licenses are migrated automatically. No more surprise trial-expiry — and no more wasted license activations.
 
 ---
 
 ## [1.0.5] — 2026-08-15
 
 ### Changed
-- **macOS-native default shortcut** — `Cmd+Alt+Shift+N` is now the default Next Item shortcut on macOS (`Ctrl+Alt+Shift+N` on Windows). Existing Mac installs with the old default are migrated automatically on first launch.
-- **Platform-aware tutorial** — the Global Shortcut tutorial step now shows the correct default binding for the current OS.
-- **Expanded view spacing on older macOS** — replaced flexbox `gap` with sibling margins across all flex containers (expanded task list, icon row, add-task row, steppers, settings sections, shortcut row, multi-select bar, context menu, info actions). `gap` is unsupported in Safari 13.1 (macOS Catalina), which previously crammed expanded-view tasks flush together.
+- **Mac-native default shortcut** — Next Item is now `Cmd+Alt+Shift+N` on macOS (`Ctrl+Alt+Shift+N` on Windows). Existing Mac installs with the old default are migrated automatically on first launch.
+- **Platform-aware tutorial** — the Global Shortcut tutorial step now shows the correct default binding for the OS you're on.
+- **Expanded view spacing on older macOS** — fixed cramped spacing between tasks in the expanded view on macOS Catalina.
 
 ---
 
 ## [1.0.4] — 2026-08-15
 
 ### Fixed
-- **Trackpad oversensitivity on steppers** — width/opacity/autoscroll steppers stepped on every wheel event, so a single trackpad flick (dozens of tiny-delta events plus momentum) slammed values across their range. New shared wheel-stepper helper: `deltaMode` normalization, mouse notches (≥40px) step immediately, small trackpad deltas throttle to one step per 150ms.
-- **Trackpad lag on banner navigation** — banner scroll required 300ms of wheel silence before advancing, which a continuous trackpad stream never provided. Replaced with delta accumulation (48px per task) and drain-after-unlock so a swipe advances tasks continuously; a mouse notch still advances exactly one task.
-- **Auto-hide reliability on macOS** — added `mouseout`/`mouseover` relatedTarget-null detection with a `mouseInside` dedupe flag, `mousemove` recovery for false-positive leaves, and `window.blur` (Cmd+Tab) treated as mouse-left.
+- **Trackpad oversensitivity on steppers** — a single trackpad flick on the width, opacity, and auto-scroll steppers no longer slams values across their whole range. Mouse notches still step instantly; trackpad scrolling steps smoothly at a steady pace.
+- **Trackpad lag on banner navigation** — scrolling the banner with a trackpad now advances through tasks continuously instead of stalling. A mouse notch still advances exactly one task.
+- **Auto-hide reliability on macOS** — fixed the banner staying visible when it should hide: switching apps (Cmd+Tab) and similar edge cases now reliably collapse it to the strip.
 
 ---
 
 ## [1.0.3] — 2026-08-15
 
 ### Fixed
-- **Settings, auto-hide, and banner scroll dead on macOS Catalina** — `MediaQueryList.addEventListener` doesn't exist in Safari 13.1; calling it mid-init threw a TypeError and aborted `init()`, so every listener bound after that line never registered. Now feature-detected with a legacy `addListener` fallback.
-- **First click swallowed on unfocused macOS window** — added `acceptFirstMouse: true` to the window config so clicks register immediately even when the HUD window isn't key.
-- **License wall layout on Safari 13.1** — replaced `inset: 0` with explicit offsets (`inset` shorthand is Safari 14.1+).
+- **Settings, auto-hide, and banner scrolling dead on macOS Catalina** — the app failed to fully start on Catalina, leaving settings, auto-hide, and banner scrolling unresponsive. Everything now works on macOS Catalina.
+- **First click swallowed on unfocused macOS window** — clicks on the HUD now register immediately, even when the window isn't focused.
+- **License screen layout on macOS Catalina** — the license wall now displays correctly on Catalina.
 
 ### Changed
-- **Vite build target lowered to `safari13`** — esbuild now transpiles newer syntax from dependencies, preventing future breakage on Catalina's WebKit.
+- **Broader compatibility on older macOS** — the app is now built to support older browser engines, preventing future breakage on Catalina.
 
 ---
 
 ## [1.0.2] — 2026-08-15
 
 ### Added
-- **Intel (x86_64) macOS builds** — release workflow now produces a second .dmg targeting Intel Macs. The app runs on macOS Catalina (10.15) and later on Intel, and macOS 11.0+ on Apple Silicon.
+- **Intel Mac support** — a second macOS build now covers Intel Macs. Nudge runs on macOS Catalina (10.15) and later on Intel, and macOS 11.0+ on Apple Silicon.
 
 ### Changed
-- **Minimum macOS version raised to 10.15** — matches Tauri v2's officially supported floor.
+- **Minimum macOS version raised to 10.15** — keeps updates reliable on the officially supported floor.
 
 ---
 
 ## [1.0.1] — 2026-08-15
 
 ### Fixed
-- **White background under the transparent banner on macOS** — `transparent: true` in tauri.conf.json was silently ignored on macOS without the `macos-private-api` feature (both the NSWindow and WKWebView stayed opaque white; the debug warning is suppressed in release builds). Enabled `macos-private-api` in Cargo.toml and `macOSPrivateApi` in tauri.conf.json, added `#00000000` backgroundColor for transparent rubber-band overscroll, and hardened the NSVisualEffectView suppression (recursive `setHidden` instead of ineffective state/material mutation).
+- **White background under the transparent banner on macOS** — the banner's transparent edges rendered as a solid white box on Mac. The banner is now properly transparent.
 
 ---
 

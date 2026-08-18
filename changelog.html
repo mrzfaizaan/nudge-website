@@ -189,21 +189,14 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">macOS auto-update entries</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">updater.json</code> now carries <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">darwin-x86_64</code> and <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">darwin-aarch64</code> platforms alongside Windows, so Mac installs receive in-app updates.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">macOS auto-updates</strong> — Mac installs now receive in-app updates just like Windows, with no need to re-download from the website.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License randomly showing "Trial Expired" on macOS</strong> — the trial/license machine fingerprint was built from the network-derived hostname, which macOS rewrites across networks (e.g. <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro.local</code> → <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro-2.local</code>). When it churned, the license seal failed fingerprint verification and the app fell back to an expired trial, forcing users to re-enter their license key (and burning Lemon Squeezy activations, since each activation used the volatile hostname as <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">instance_name</code>).
-              <ul class="mt-3 space-y-1.5 list-disc list-outside pl-5">
-                <li>macOS fingerprint now uses the stable hardware UUID (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">sysctl kern.hostuuid</code>, fallback <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">kern.uuid</code>) plus <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">USER</code>, so it survives network changes and reboots.</li>
-                <li>Self-consistent seals signed under an older fingerprint are now migrated to the current fingerprint automatically (license and trial state preserved); tampered seals still expire.</li>
-                <li>Lemon Squeezy <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">instance_name</code> now uses the same stable identifier, so re-entering a key no longer consumes extra activation instances.</li>
-                <li>4 new unit tests cover churn migration and tamper rejection.</li>
-              </ul>
-            </li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License randomly showing "Trial Expired" on macOS</strong> — Nudge identified your device by its network name, which macOS rewrites across networks (e.g. <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro.local</code> → <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro-2.local</code>). When it changed, Nudge forgot the device was licensed and fell back to an expired trial, forcing you to re-enter your license key. Nudge now uses a stable hardware identity that survives network changes and reboots, and existing licenses are migrated automatically. No more surprise trial-expiry — and no more wasted license activations.</li>
           </ul>
         </div>
       </div>
@@ -223,9 +216,9 @@
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">macOS-native default shortcut</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Cmd+Alt+Shift+N</code> is now the default Next Item shortcut on macOS (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Ctrl+Alt+Shift+N</code> on Windows). Existing Mac installs with the old default are migrated automatically on first launch.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Platform-aware tutorial</strong> — the Global Shortcut tutorial step now shows the correct default binding for the current OS.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Expanded view spacing on older macOS</strong> — replaced flexbox <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">gap</code> with sibling margins across all flex containers (expanded task list, icon row, add-task row, steppers, settings sections, shortcut row, multi-select bar, context menu, info actions). <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">gap</code> is unsupported in Safari 13.1 (macOS Catalina), which previously crammed expanded-view tasks flush together.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Mac-native default shortcut</strong> — Next Item is now <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Cmd+Alt+Shift+N</code> on macOS (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Ctrl+Alt+Shift+N</code> on Windows). Existing Mac installs with the old default are migrated automatically on first launch.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Platform-aware tutorial</strong> — the Global Shortcut tutorial step now shows the correct default binding for the OS you're on.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Expanded view spacing on older macOS</strong> — fixed cramped spacing between tasks in the expanded view on macOS Catalina.</li>
           </ul>
         </div>
       </div>
@@ -245,9 +238,9 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad oversensitivity on steppers</strong> — width/opacity/autoscroll steppers stepped on every wheel event, so a single trackpad flick (dozens of tiny-delta events plus momentum) slammed values across their range. New shared wheel-stepper helper: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">deltaMode</code> normalization, mouse notches (≥40px) step immediately, small trackpad deltas throttle to one step per 150ms.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad lag on banner navigation</strong> — banner scroll required 300ms of wheel silence before advancing, which a continuous trackpad stream never provided. Replaced with delta accumulation (48px per task) and drain-after-unlock so a swipe advances tasks continuously; a mouse notch still advances exactly one task.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-hide reliability on macOS</strong> — added <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mouseout</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mouseover</code> relatedTarget-null detection with a <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mouseInside</code> dedupe flag, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mousemove</code> recovery for false-positive leaves, and <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">window.blur</code> (Cmd+Tab) treated as mouse-left.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad oversensitivity on steppers</strong> — a single trackpad flick on the width, opacity, and auto-scroll steppers no longer slams values across their whole range. Mouse notches still step instantly; trackpad scrolling steps smoothly at a steady pace.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad lag on banner navigation</strong> — scrolling the banner with a trackpad now advances through tasks continuously instead of stalling. A mouse notch still advances exactly one task.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-hide reliability on macOS</strong> — fixed the banner staying visible when it should hide: switching apps (Cmd+Tab) and similar edge cases now reliably collapse it to the strip.</li>
           </ul>
         </div>
       </div>
@@ -267,16 +260,16 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Settings, auto-hide, and banner scroll dead on macOS Catalina</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MediaQueryList.addEventListener</code> doesn't exist in Safari 13.1; calling it mid-init threw a TypeError and aborted <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">init()</code>, so every listener bound after that line never registered. Now feature-detected with a legacy <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">addListener</code> fallback.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">First click swallowed on unfocused macOS window</strong> — added <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">acceptFirstMouse: true</code> to the window config so clicks register immediately even when the HUD window isn't key.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License wall layout on Safari 13.1</strong> — replaced <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">inset: 0</code> with explicit offsets (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">inset</code> shorthand is Safari 14.1+).</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Settings, auto-hide, and banner scrolling dead on macOS Catalina</strong> — the app failed to fully start on Catalina, leaving settings, auto-hide, and banner scrolling unresponsive. Everything now works on macOS Catalina.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">First click swallowed on unfocused macOS window</strong> — clicks on the HUD now register immediately, even when the window isn't focused.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License screen layout on macOS Catalina</strong> — the license wall now displays correctly on Catalina.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Vite build target lowered to <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">safari13</code></strong> — esbuild now transpiles newer syntax from dependencies, preventing future breakage on Catalina's WebKit.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Broader compatibility on older macOS</strong> — the app is now built to support older browser engines, preventing future breakage on Catalina.</li>
           </ul>
         </div>
       </div>
@@ -296,14 +289,14 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Intel (x86_64) macOS builds</strong> — release workflow now produces a second .dmg targeting Intel Macs. The app runs on macOS Catalina (10.15) and later on Intel, and macOS 11.0+ on Apple Silicon.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Intel Mac support</strong> — a second macOS build now covers Intel Macs. Nudge runs on macOS Catalina (10.15) and later on Intel, and macOS 11.0+ on Apple Silicon.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Minimum macOS version raised to 10.15</strong> — matches Tauri v2's officially supported floor.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Minimum macOS version raised to 10.15</strong> — keeps updates reliable on the officially supported floor.</li>
           </ul>
         </div>
       </div>
@@ -323,7 +316,7 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">White background under the transparent banner on macOS</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">transparent: true</code> in tauri.conf.json was silently ignored on macOS without the <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">macos-private-api</code> feature (both the NSWindow and WKWebView stayed opaque white; the debug warning is suppressed in release builds). Enabled <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">macos-private-api</code> in Cargo.toml and <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">macOSPrivateApi</code> in tauri.conf.json, added <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#00000000</code> backgroundColor for transparent rubber-band overscroll, and hardened the NSVisualEffectView suppression (recursive <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">setHidden</code> instead of ineffective state/material mutation).</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">White background under the transparent banner on macOS</strong> — the banner's transparent edges rendered as a solid white box on Mac. The banner is now properly transparent.</li>
           </ul>
         </div>
       </div>
