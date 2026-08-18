@@ -182,7 +182,10 @@
         <a href="./downloads/Nudge_1.0.6_aarch64.dmg" class="w-full px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold rounded-lg shadow-[0_0_20px_rgba(16,185,129,0.2)] transition-all flex items-center justify-center gap-2 cursor-pointer">
           Download for macOS
         </a>
-        <p class="text-xs text-zinc-500 mt-4 leading-relaxed">Open the .dmg and drag Nudge to Applications. First launch: right-click → Open to bypass Gatekeeper.</p>
+        <p class="text-xs text-zinc-500 mt-4 leading-relaxed">macOS — drag Nudge to Applications, open Terminal, and run:</p>
+        <div class="mt-2 bg-zinc-950/80 border border-zinc-800 rounded-lg px-3 py-2 text-left overflow-x-auto">
+          <code class="text-xs font-mono text-emerald-400 whitespace-nowrap">sudo xattr -rd com.apple.quarantine /Applications/Nudge.app</code>
+        </div>
       </div>
     </div>
 
