@@ -1,7 +1,7 @@
 # Pricing — Nudge
 
 ## Product
-Nudge is an always-on-top task HUD for Windows. It reads a single .md (Markdown) file and floats tasks above every window. No accounts, no cloud, no Electron. Built in Rust with Tauri v2.
+Nudge is an always-on-top task HUD for Windows & macOS. It reads a single .md (Markdown) file and floats tasks above every window. No accounts, no cloud, no Electron. Built in Rust with Tauri v2.
 
 ## Pricing Model
 One-time purchase. No subscription. All future updates included.
@@ -14,18 +14,18 @@ One-time purchase. No subscription. All future updates included.
 - Discount end: 100th sale
 - Trial: 7-day free trial (no credit card required)
 - Refund: 14-day money-back guarantee
-- Platform: Windows 10, 11 (x64)
+- Platform: Windows 10, 11 (x64) · macOS 11+ (Apple Silicon)
 - Install size: 11.4 MB
 - License: Single user, personal devices
 - Payments: Lemon Squeezy (license key delivery)
 - Purchase URL: https://buy.nudgehud.work
-- Download URL: https://nudgehud.work/downloads/nudge-setup.exe
+- Download URL: https://nudgehud.work/download.html
 
 ## Features Included
 - Always-on-top HUD banner
 - Auto-hide to 6px strip on mouse-away
 - Multi-monitor support
-- Global keyboard shortcut (Ctrl+Alt+Shift+N)
+- Global keyboard shortcut (Ctrl+Alt+Shift+N on Windows, Cmd+Alt+Shift+N on macOS)
 - Light/dark theme
 - Drag-drop task reordering
 - Right-click context menu

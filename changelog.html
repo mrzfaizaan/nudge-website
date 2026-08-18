@@ -11,7 +11,7 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Product Updates & Changelog | NUDGE Native Windows Task HUD</title>
+  <title>Product Updates & Changelog | NUDGE Native Windows & macOS Task HUD</title>
   <meta http-equiv="content-language" content="en">
   <link rel="canonical" href="https://nudgehud.work/changelog.html">
   <link rel="alternate" hreflang="en" href="https://nudgehud.work/changelog.html">
@@ -25,7 +25,7 @@
   </style>
 
   <!-- SEO -->
-  <meta name="description" content="Release history and version changelog for NUDGE — the native Windows desktop task HUD built in Rust. Track every update.">
+  <meta name="description" content="Release history and version changelog for NUDGE — the native Windows & macOS desktop task HUD built in Rust. Track every update.">
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="website_handoff/assets/32x32.png">
@@ -157,6 +157,12 @@
       <!-- Sidebar Navigator -->
       <nav class="hidden lg:block">
         <div class="sticky top-24 border border-white/10 rounded-lg bg-zinc-900/40 backdrop-blur-sm p-1">
+          <a href="#v1.0.6" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v1.0.6</a>
+          <a href="#v1.0.5" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v1.0.5</a>
+          <a href="#v1.0.4" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v1.0.4</a>
+          <a href="#v1.0.3" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v1.0.3</a>
+          <a href="#v1.0.2" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v1.0.2</a>
+          <a href="#v1.0.1" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v1.0.1</a>
           <a href="#v1.0.0" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v1.0.0</a>
           <a href="#v0.2.2" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v0.2.2</a>
           <a href="#v0.2.1" class="block px-3 py-1.5 text-sm rounded-md transition-colors cursor-pointer border-l-2 border-transparent text-zinc-400 hover:text-white hover:bg-white/5" data-sidebar-link>v0.2.1</a>
@@ -171,6 +177,160 @@
       <!-- Content Column -->
       <div>
         <h1 class="text-4xl font-bold text-white mb-16 tracking-tight">Changelog</h1>
+
+    <!-- v1.0.6 -->
+    <div class="mb-16">
+      <div class="flex items-baseline gap-3 mb-6">
+        <h2 id="v1.0.6" class="text-2xl font-bold text-white scroll-mt-24">v1.0.6</h2>
+        <span class="text-sm text-zinc-500 ml-2">2026-08-17</span>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">macOS auto-update entries</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">updater.json</code> now carries <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">darwin-x86_64</code> and <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">darwin-aarch64</code> platforms alongside Windows, so Mac installs receive in-app updates.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License randomly showing "Trial Expired" on macOS</strong> — the trial/license machine fingerprint was built from the network-derived hostname, which macOS rewrites across networks (e.g. <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro.local</code> → <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro-2.local</code>). When it churned, the license seal failed fingerprint verification and the app fell back to an expired trial, forcing users to re-enter their license key (and burning Lemon Squeezy activations, since each activation used the volatile hostname as <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">instance_name</code>).
+              <ul class="mt-3 space-y-1.5 list-disc list-outside pl-5">
+                <li>macOS fingerprint now uses the stable hardware UUID (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">sysctl kern.hostuuid</code>, fallback <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">kern.uuid</code>) plus <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">USER</code>, so it survives network changes and reboots.</li>
+                <li>Self-consistent seals signed under an older fingerprint are now migrated to the current fingerprint automatically (license and trial state preserved); tampered seals still expire.</li>
+                <li>Lemon Squeezy <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">instance_name</code> now uses the same stable identifier, so re-entering a key no longer consumes extra activation instances.</li>
+                <li>4 new unit tests cover churn migration and tamper rejection.</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-zinc-800/50 my-16"></div>
+
+    <!-- v1.0.5 -->
+    <div class="mb-16">
+      <div class="flex items-baseline gap-3 mb-6">
+        <h2 id="v1.0.5" class="text-2xl font-bold text-white scroll-mt-24">v1.0.5</h2>
+        <span class="text-sm text-zinc-500 ml-2">2026-08-15</span>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">macOS-native default shortcut</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Cmd+Alt+Shift+N</code> is now the default Next Item shortcut on macOS (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Ctrl+Alt+Shift+N</code> on Windows). Existing Mac installs with the old default are migrated automatically on first launch.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Platform-aware tutorial</strong> — the Global Shortcut tutorial step now shows the correct default binding for the current OS.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Expanded view spacing on older macOS</strong> — replaced flexbox <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">gap</code> with sibling margins across all flex containers (expanded task list, icon row, add-task row, steppers, settings sections, shortcut row, multi-select bar, context menu, info actions). <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">gap</code> is unsupported in Safari 13.1 (macOS Catalina), which previously crammed expanded-view tasks flush together.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-zinc-800/50 my-16"></div>
+
+    <!-- v1.0.4 -->
+    <div class="mb-16">
+      <div class="flex items-baseline gap-3 mb-6">
+        <h2 id="v1.0.4" class="text-2xl font-bold text-white scroll-mt-24">v1.0.4</h2>
+        <span class="text-sm text-zinc-500 ml-2">2026-08-15</span>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad oversensitivity on steppers</strong> — width/opacity/autoscroll steppers stepped on every wheel event, so a single trackpad flick (dozens of tiny-delta events plus momentum) slammed values across their range. New shared wheel-stepper helper: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">deltaMode</code> normalization, mouse notches (≥40px) step immediately, small trackpad deltas throttle to one step per 150ms.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad lag on banner navigation</strong> — banner scroll required 300ms of wheel silence before advancing, which a continuous trackpad stream never provided. Replaced with delta accumulation (48px per task) and drain-after-unlock so a swipe advances tasks continuously; a mouse notch still advances exactly one task.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-hide reliability on macOS</strong> — added <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mouseout</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mouseover</code> relatedTarget-null detection with a <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mouseInside</code> dedupe flag, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">mousemove</code> recovery for false-positive leaves, and <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">window.blur</code> (Cmd+Tab) treated as mouse-left.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-zinc-800/50 my-16"></div>
+
+    <!-- v1.0.3 -->
+    <div class="mb-16">
+      <div class="flex items-baseline gap-3 mb-6">
+        <h2 id="v1.0.3" class="text-2xl font-bold text-white scroll-mt-24">v1.0.3</h2>
+        <span class="text-sm text-zinc-500 ml-2">2026-08-15</span>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Settings, auto-hide, and banner scroll dead on macOS Catalina</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MediaQueryList.addEventListener</code> doesn't exist in Safari 13.1; calling it mid-init threw a TypeError and aborted <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">init()</code>, so every listener bound after that line never registered. Now feature-detected with a legacy <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">addListener</code> fallback.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">First click swallowed on unfocused macOS window</strong> — added <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">acceptFirstMouse: true</code> to the window config so clicks register immediately even when the HUD window isn't key.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License wall layout on Safari 13.1</strong> — replaced <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">inset: 0</code> with explicit offsets (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">inset</code> shorthand is Safari 14.1+).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Vite build target lowered to <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">safari13</code></strong> — esbuild now transpiles newer syntax from dependencies, preventing future breakage on Catalina's WebKit.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-zinc-800/50 my-16"></div>
+
+    <!-- v1.0.2 -->
+    <div class="mb-16">
+      <div class="flex items-baseline gap-3 mb-6">
+        <h2 id="v1.0.2" class="text-2xl font-bold text-white scroll-mt-24">v1.0.2</h2>
+        <span class="text-sm text-zinc-500 ml-2">2026-08-15</span>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Intel (x86_64) macOS builds</strong> — release workflow now produces a second .dmg targeting Intel Macs. The app runs on macOS Catalina (10.15) and later on Intel, and macOS 11.0+ on Apple Silicon.</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Minimum macOS version raised to 10.15</strong> — matches Tauri v2's officially supported floor.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-zinc-800/50 my-16"></div>
+
+    <!-- v1.0.1 -->
+    <div class="mb-16">
+      <div class="flex items-baseline gap-3 mb-6">
+        <h2 id="v1.0.1" class="text-2xl font-bold text-white scroll-mt-24">v1.0.1</h2>
+        <span class="text-sm text-zinc-500 ml-2">2026-08-15</span>
+      </div>
+
+      <div class="space-y-8">
+        <div>
+          <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
+          <ul class="space-y-2 text-zinc-400">
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">White background under the transparent banner on macOS</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">transparent: true</code> in tauri.conf.json was silently ignored on macOS without the <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">macos-private-api</code> feature (both the NSWindow and WKWebView stayed opaque white; the debug warning is suppressed in release builds). Enabled <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">macos-private-api</code> in Cargo.toml and <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">macOSPrivateApi</code> in tauri.conf.json, added <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#00000000</code> backgroundColor for transparent rubber-band overscroll, and hardened the NSVisualEffectView suppression (recursive <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">setHidden</code> instead of ineffective state/material mutation).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-zinc-800/50 my-16"></div>
 
     <!-- v1.0.0 -->
     <div class="mb-16">
