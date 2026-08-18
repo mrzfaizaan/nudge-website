@@ -1,4 +1,4 @@
-# Nudge — AI Context
+# Nudge | AI Context
 
 ## What is Nudge?
 Nudge is an always-on-top task HUD for Windows & macOS. It reads a single .md (Markdown) file and floats your tasks above every window without breaking focus. Built in Rust with Tauri v2. Under 12 MB. No accounts, no cloud, no Electron.

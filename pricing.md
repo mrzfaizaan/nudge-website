@@ -1,4 +1,4 @@
-# Pricing — Nudge
+# Pricing | Nudge
 
 ## Product
 Nudge is an always-on-top task HUD for Windows & macOS. It reads a single .md (Markdown) file and floats tasks above every window. No accounts, no cloud, no Electron. Built in Rust with Tauri v2.
@@ -10,7 +10,7 @@ One-time purchase. No subscription. All future updates included.
 
 ### Standard
 - Price: $15 USD (one-time)
-- Discount code: BETA40 (40% off — $9)
+- Discount code: BETA40 (40% off: $9)
 - Discount end: 100th sale
 - Trial: 7-day free trial (no credit card required)
 - Refund: 14-day money-back guarantee

@@ -25,7 +25,7 @@
   </style>
 
   <!-- SEO -->
-  <meta name="description" content="Release history and version changelog for NUDGE — the native Windows & macOS desktop task HUD built in Rust. Track every update.">
+  <meta name="description" content="Release history and version changelog for NUDGE, the native Windows & macOS desktop task HUD built in Rust. Track every update.">
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" sizes="32x32" href="website_handoff/assets/32x32.png">
@@ -48,15 +48,15 @@
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nudgehud.work/changelog.html">
-  <meta property="og:title" content="Changelog — nudge">
-  <meta property="og:description" content="Release history and version changelog for nudge — the ambient HUD for high-stakes focus.">
+  <meta property="og:title" content="Changelog | nudge">
+  <meta property="og:description" content="Release history and version changelog for nudge, the ambient HUD for high-stakes focus.">
   <meta property="og:image" content="https://nudgehud.work/website_handoff/assets/nudge_ad_slate.png">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://nudgehud.work/changelog.html">
-  <meta name="twitter:title" content="Changelog — nudge">
-  <meta name="twitter:description" content="Release history and version changelog for nudge — the ambient HUD for high-stakes focus.">
+  <meta name="twitter:title" content="Changelog | nudge">
+  <meta name="twitter:description" content="Release history and version changelog for nudge, the ambient HUD for high-stakes focus.">
   <meta name="twitter:image" content="https://nudgehud.work/website_handoff/assets/nudge_ad_slate.png">
 
 </head>
@@ -189,14 +189,14 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">macOS auto-updates</strong> — Mac installs now receive in-app updates just like Windows, with no need to re-download from the website.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">macOS auto-updates</strong>: Mac installs now receive in-app updates just like Windows, with no need to re-download from the website.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License randomly showing "Trial Expired" on macOS</strong> — Nudge identified your device by its network name, which macOS rewrites across networks (e.g. <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro.local</code> → <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro-2.local</code>). When it changed, Nudge forgot the device was licensed and fell back to an expired trial, forcing you to re-enter your license key. Nudge now uses a stable hardware identity that survives network changes and reboots, and existing licenses are migrated automatically. No more surprise trial-expiry — and no more wasted license activations.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License randomly showing "Trial Expired" on macOS</strong>: Nudge identified your device by its network name, which macOS rewrites across networks (e.g. <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro.local</code> → <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">MacBook-Pro-2.local</code>). When it changed, Nudge forgot the device was licensed and fell back to an expired trial, forcing you to re-enter your license key. Nudge now uses a stable hardware identity that survives network changes and reboots, and existing licenses are migrated automatically. No more surprise trial-expiry, and no more wasted license activations.</li>
           </ul>
         </div>
       </div>
@@ -216,9 +216,9 @@
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Mac-native default shortcut</strong> — Next Item is now <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Cmd+Alt+Shift+N</code> on macOS (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Ctrl+Alt+Shift+N</code> on Windows). Existing Mac installs with the old default are migrated automatically on first launch.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Platform-aware tutorial</strong> — the Global Shortcut tutorial step now shows the correct default binding for the OS you're on.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Expanded view spacing on older macOS</strong> — fixed cramped spacing between tasks in the expanded view on macOS Catalina.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Mac-native default shortcut</strong>: Next Item is now <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Cmd+Alt+Shift+N</code> on macOS (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Ctrl+Alt+Shift+N</code> on Windows). Existing Mac installs with the old default are migrated automatically on first launch.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Platform-aware tutorial</strong>: the Global Shortcut tutorial step now shows the correct default binding for the OS you're on.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Expanded view spacing on older macOS</strong>: fixed cramped spacing between tasks in the expanded view on macOS Catalina.</li>
           </ul>
         </div>
       </div>
@@ -238,9 +238,9 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad oversensitivity on steppers</strong> — a single trackpad flick on the width, opacity, and auto-scroll steppers no longer slams values across their whole range. Mouse notches still step instantly; trackpad scrolling steps smoothly at a steady pace.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad lag on banner navigation</strong> — scrolling the banner with a trackpad now advances through tasks continuously instead of stalling. A mouse notch still advances exactly one task.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-hide reliability on macOS</strong> — fixed the banner staying visible when it should hide: switching apps (Cmd+Tab) and similar edge cases now reliably collapse it to the strip.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad oversensitivity on steppers</strong>: a single trackpad flick on the width, opacity, and auto-scroll steppers no longer slams values across their whole range. Mouse notches still step instantly; trackpad scrolling steps smoothly at a steady pace.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad lag on banner navigation</strong>: scrolling the banner with a trackpad now advances through tasks continuously instead of stalling. A mouse notch still advances exactly one task.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-hide reliability on macOS</strong>: fixed the banner staying visible when it should hide: switching apps (Cmd+Tab) and similar edge cases now reliably collapse it to the strip.</li>
           </ul>
         </div>
       </div>
@@ -260,16 +260,16 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Settings, auto-hide, and banner scrolling dead on macOS Catalina</strong> — the app failed to fully start on Catalina, leaving settings, auto-hide, and banner scrolling unresponsive. Everything now works on macOS Catalina.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">First click swallowed on unfocused macOS window</strong> — clicks on the HUD now register immediately, even when the window isn't focused.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License screen layout on macOS Catalina</strong> — the license wall now displays correctly on Catalina.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Settings, auto-hide, and banner scrolling dead on macOS Catalina</strong>: the app failed to fully start on Catalina, leaving settings, auto-hide, and banner scrolling unresponsive. Everything now works on macOS Catalina.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">First click swallowed on unfocused macOS window</strong>: clicks on the HUD now register immediately, even when the window isn't focused.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License screen layout on macOS Catalina</strong>: the license wall now displays correctly on Catalina.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Broader compatibility on older macOS</strong> — the app is now built to support older browser engines, preventing future breakage on Catalina.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Broader compatibility on older macOS</strong>: the app is now built to support older browser engines, preventing future breakage on Catalina.</li>
           </ul>
         </div>
       </div>
@@ -289,14 +289,14 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Intel Mac support</strong> — a second macOS build now covers Intel Macs. Nudge runs on macOS Catalina (10.15) and later on Intel, and macOS 11.0+ on Apple Silicon.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Intel Mac support</strong>: a second macOS build now covers Intel Macs. Nudge runs on macOS Catalina (10.15) and later on Intel, and macOS 11.0+ on Apple Silicon.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Minimum macOS version raised to 10.15</strong> — keeps updates reliable on the officially supported floor.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Minimum macOS version raised to 10.15</strong>: keeps updates reliable on the officially supported floor.</li>
           </ul>
         </div>
       </div>
@@ -316,7 +316,7 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">White background under the transparent banner on macOS</strong> — the banner's transparent edges rendered as a solid white box on Mac. The banner is now properly transparent.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">White background under the transparent banner on macOS</strong>: the banner's transparent edges rendered as a solid white box on Mac. The banner is now properly transparent.</li>
           </ul>
         </div>
       </div>
@@ -336,16 +336,16 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Collapsible heading menu</strong> — a toggle button (⊟/⊞) in the expanded view's add-task row collapses all sections to heading-only mode, turning the task list into a clean document outline. Click any section header to expand just that section and drill into its tasks; click the header again to collapse it back. The active heading receives a subtle emerald accent highlight so you always know which section you're viewing. This is a pure navigation aid — collapsing or expanding headings makes no changes to your task file. Ideal for large task documents with many headings where scrolling through every section is impractical.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Open file on startup</strong> — the last-opened task file is automatically loaded when the app launches. Uses the existing recent files list (no new persistent state needed) — the most recently opened file is treated as the active file and re-opened at startup. If the file was deleted or moved since your last session, the app gracefully falls back to the default <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">tasks.txt</code>. No manual file selection needed — jump straight into your workflow.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Collapsible heading menu</strong>: a toggle button (⊟/⊞) in the expanded view's add-task row collapses all sections to heading-only mode, turning the task list into a clean document outline. Click any section header to expand just that section and drill into its tasks; click the header again to collapse it back. The active heading receives a subtle emerald accent highlight so you always know which section you're viewing. This is a pure navigation aid: collapsing or expanding headings makes no changes to your task file. Ideal for large task documents with many headings where scrolling through every section is impractical.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Open file on startup</strong>: the last-opened task file is automatically loaded when the app launches. Uses the existing recent files list (no new persistent state needed), the most recently opened file is treated as the active file and re-opened at startup. If the file was deleted or moved since your last session, the app gracefully falls back to the default <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">tasks.txt</code>. No manual file selection needed: jump straight into your workflow.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">"Add Task Below" Enter key</strong> — pressing Enter in the right-click context menu's inline "Add Task Below" input now reliably commits the new task on the first keypress. Previously a race condition between the blur and keydown handlers could block the commit. The Enter key now always commits immediately, matching the behavior of the main "Add task" input.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Formatting <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">-</code> prefix consistency</strong> — dash-prefixed lines (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">-</code> <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">text</code>) now correctly inherit the surrounding task's format in preserve mode, consistent with how the parser treats them as plain text. In full mode they pass through unchanged. No more unpredictable formatting for dash-prefixed input.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">"Add Task Below" Enter key</strong>: pressing Enter in the right-click context menu's inline "Add Task Below" input now reliably commits the new task on the first keypress. Previously a race condition between the blur and keydown handlers could block the commit. The Enter key now always commits immediately, matching the behavior of the main "Add task" input.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Formatting <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">-</code> prefix consistency</strong>: dash-prefixed lines (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">-</code> <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">text</code>) now correctly inherit the surrounding task's format in preserve mode, consistent with how the parser treats them as plain text. In full mode they pass through unchanged. No more unpredictable formatting for dash-prefixed input.</li>
           </ul>
         </div>
       </div>
@@ -365,12 +365,12 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Duplicate sub-heading parsing</strong> — identical sub-heading names under different parent headings (e.g. "Content" under both "June 2026" and "July 2026") were merged into a single section in the expanded view. Headings are now tracked by their full hierarchical path, keeping sections separate.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Empty section on file open</strong> — files whose first section is a bare parent heading with no direct tasks would incorrectly show "All tasks complete!" The app now auto-advances past empty parent headings to find the first real task on open.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Add-task scroll position</strong> — hitting Enter in the expanded view's "Add task" input jumped the scroll position to the top. The scroll position is now preserved when adding tasks.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Preserve formatting in both input paths</strong> — the top "Add task" input and right-click "Add Task Below" both ignored the <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ Preserve Format | Full Line ]</code> setting. Now respects the setting: in preserve mode, bare text inherits the format of nearby tasks; in full mode, bare text is taken as-is. Explicit prefixes (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">1.</code>) always pass through. Right-click "Add Task Below" now inserts cleanly — cancelling leaves no dangling line.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Settings/Info browser context menu</strong> — right-clicking in the settings and info views showed the browser's default menu. Now suppressed.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Expanded view stale on file open</strong> — opening a new file while the expanded view was open would show the previous file's content. The expanded view now updates immediately.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Duplicate sub-heading parsing</strong>: identical sub-heading names under different parent headings (e.g. "Content" under both "June 2026" and "July 2026") were merged into a single section in the expanded view. Headings are now tracked by their full hierarchical path, keeping sections separate.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Empty section on file open</strong>: files whose first section is a bare parent heading with no direct tasks would incorrectly show "All tasks complete!" The app now auto-advances past empty parent headings to find the first real task on open.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Add-task scroll position</strong>: hitting Enter in the expanded view's "Add task" input jumped the scroll position to the top. The scroll position is now preserved when adding tasks.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Preserve formatting in both input paths</strong>: the top "Add task" input and right-click "Add Task Below" both ignored the <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ Preserve Format | Full Line ]</code> setting. Now respects the setting: in preserve mode, bare text inherits the format of nearby tasks; in full mode, bare text is taken as-is. Explicit prefixes (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">1.</code>) always pass through. Right-click "Add Task Below" now inserts cleanly; cancelling leaves no dangling line.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Settings/Info browser context menu</strong>: right-clicking in the settings and info views showed the browser's default menu. Now suppressed.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Expanded view stale on file open</strong>: opening a new file while the expanded view was open would show the previous file's content. The expanded view now updates immediately.</li>
           </ul>
         </div>
       </div>
@@ -390,9 +390,9 @@
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trial hardening</strong> — strengthened license validation and offline reliability.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Machine fingerprinting</strong> — improved device identity verification for trial enforcement.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Startup performance</strong> — eliminated ~5-second launch delay. App now starts instantly.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trial hardening</strong>: strengthened license validation and offline reliability.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Machine fingerprinting</strong>: improved device identity verification for trial enforcement.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Startup performance</strong>: eliminated ~5-second launch delay. App now starts instantly.</li>
           </ul>
         </div>
       </div>
@@ -412,61 +412,61 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Right-click context menu</strong> — glass-style overlay on banner right-click (Refresh, Open File, Auto-Scroll toggle, Quit) and expanded task right-click (Toggle Complete, Edit Task inline, Add Task Below, Delete Task, Multi-Select mode). Multi-select with checkboxes, bulk delete/toggle, Select All/Deselect All. Drag-and-drop task reordering with smooth CSS transitions. Delete animation (fade + shrink + slide-right, 250ms).</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Inline task editing</strong> — "Edit Task" and "Add Task Below" in the context menu open inline input fields. Respects the <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ Preserve Format | Full Line ]</code> setting.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Drag task in expanded view</strong> — reorder tasks via mouse drag (8px dead zone prevents accidental drags). Visual feedback with fade and emerald accent border on the drop target.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Settings UI overhaul</strong> — segmented button tracks replace dropdowns for position, monitor, font size, auto-hide delay, and theme. Width and opacity use stepper controls (±buttons + scroll wheel). Keyboard shortcut recording UI with Record button and Esc-to-cancel.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Global keyboard shortcut</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Ctrl+Alt+Shift+N</code> (Next Item) toggles and advances the current task. Works globally even when the app is unfocused. Auto-restores banner from hidden state after action. Configurable via settings with custom binding recording.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Theme system</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ System | Dark | Light ]</code> segmented track with live OS theme detection.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Font size presets</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ Sm | Md | Lg ]</code> three-segment toggle.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Simplified task formatting</strong> — canonical format: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code> for tasks (replaces <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code>), <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[x]</code> for completed, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code> for bullets, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">1.</code> for numbered lists, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">##</code> for headings, bare text for plain notes. LLM prompt, tutorial, and default template updated. Legacy formats still parse.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-scroll</strong> — play/pause button (▶/⏸) in icon row. Configurable cadence: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ s | min ]</code> unit toggle + stepper 0.5–5.0 (±0.5). Pauses when settings, expanded, or info views are open. Toggle also available in right-click context menu.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Expand button relocated</strong> — moved from icon row to content row beside the navigation arrows. Enlarged for better tap targets.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Quick file switcher</strong> — right-click banner to see recent files. Click any to open instantly. Up to 10 files tracked, deduplicated, most recent first.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Hot reloading</strong> — automatically detects when the open file is edited externally and re-parses/re-renders. No manual refresh needed.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Inline link parsing</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[label](url)</code> in task text renders as clickable emerald links. Opens URLs and local files.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">7-day trial enclave</strong> — offline-first trial. App works normally for 7 days with a trial badge in settings. Inline license key entry during trial. Existing licensed users skip the trial automatically.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">User guide</strong> — comprehensive guide replaces old tutorial. Accessible via the edit button (when no file is loaded) and "User Guide" button in the Info panel. Enriched with 10 use-case workflows (flashcard/active recall, standup, demo/presentation, exam prep, morning routine, meeting agenda, podcast/streaming, writing/research, project milestones, shopping/errands) each with step-by-step setup, file structure templates, and power-user tips.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Right-click context menu</strong>: glass-style overlay on banner right-click (Refresh, Open File, Auto-Scroll toggle, Quit) and expanded task right-click (Toggle Complete, Edit Task inline, Add Task Below, Delete Task, Multi-Select mode). Multi-select with checkboxes, bulk delete/toggle, Select All/Deselect All. Drag-and-drop task reordering with smooth CSS transitions. Delete animation (fade + shrink + slide-right, 250ms).</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Inline task editing</strong>: "Edit Task" and "Add Task Below" in the context menu open inline input fields. Respects the <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ Preserve Format | Full Line ]</code> setting.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Drag task in expanded view</strong>: reorder tasks via mouse drag (8px dead zone prevents accidental drags). Visual feedback with fade and emerald accent border on the drop target.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Settings UI overhaul</strong>: segmented button tracks replace dropdowns for position, monitor, font size, auto-hide delay, and theme. Width and opacity use stepper controls (±buttons + scroll wheel). Keyboard shortcut recording UI with Record button and Esc-to-cancel.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Global keyboard shortcut</strong>: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">Ctrl+Alt+Shift+N</code> (Next Item) toggles and advances the current task. Works globally even when the app is unfocused. Auto-restores banner from hidden state after action. Configurable via settings with custom binding recording.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Theme system</strong>: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ System | Dark | Light ]</code> segmented track with live OS theme detection.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Font size presets</strong>: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ Sm | Md | Lg ]</code> three-segment toggle.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Simplified task formatting</strong>: canonical format: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code> for tasks (replaces <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code>), <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[x]</code> for completed, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code> for bullets, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">1.</code> for numbered lists, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">##</code> for headings, bare text for plain notes. LLM prompt, tutorial, and default template updated. Legacy formats still parse.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-scroll</strong>: play/pause button (▶/⏸) in icon row. Configurable cadence: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ s | min ]</code> unit toggle + stepper 0.5–5.0 (±0.5). Pauses when settings, expanded, or info views are open. Toggle also available in right-click context menu.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Expand button relocated</strong>: moved from icon row to content row beside the navigation arrows. Enlarged for better tap targets.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Quick file switcher</strong>: right-click banner to see recent files. Click any to open instantly. Up to 10 files tracked, deduplicated, most recent first.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Hot reloading</strong>: automatically detects when the open file is edited externally and re-parses/re-renders. No manual refresh needed.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Inline link parsing</strong>: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[label](url)</code> in task text renders as clickable emerald links. Opens URLs and local files.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">7-day trial enclave</strong>: offline-first trial. App works normally for 7 days with a trial badge in settings. Inline license key entry during trial. Existing licensed users skip the trial automatically.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">User guide</strong>: comprehensive guide replaces old tutorial. Accessible via the edit button (when no file is loaded) and "User Guide" button in the Info panel. Enriched with 10 use-case workflows (flashcard/active recall, standup, demo/presentation, exam prep, morning routine, meeting agenda, podcast/streaming, writing/research, project milestones, shopping/errands) each with step-by-step setup, file structure templates, and power-user tips.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Info panel restyled</strong> — glass-styled prompt container replaces dark terminal block. Labeled sections (Format, What this does, Prompt). Copy Prompt button styled with emerald hover accent.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">LLM prompt improved</strong> — added plain-text output format spec, use case context, line conciseness rule, filler removal rule, code fence prohibition, and input→output example for better LLM compliance.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Accent color</strong> — global accent changed from purple to emerald (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#10B981</code>) across both themes (segment buttons, checkboxes, progress bar, links).</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Settings layout</strong> — reorganized top-to-bottom with sectioned labels. Scrollable with emerald scrollbar. Height matches expanded view.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Segmented button selection</strong> — active state now uses emerald underline instead of solid emerald block, matching the glass-style aesthetic.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Icon styling</strong> — Settings and Info top-row icons now render as monochrome symbols matching the other icon-row buttons.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Tutorial carousel</strong> — enriched to 17-step walkthrough covering all v0.2 features. Progress bar + step counter ("4 / 17") appear after the welcome step. Monochrome icons. Live checkbox demo at step 4 with auto-advance.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">App version</strong> — settings footer now reads the actual build version. During trial shows trial badge; after license shows version + "Licensed."</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Monitor restore</strong> — restores the correct monitor selection on startup before positioning.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Progress bar</strong> — light theme progress bar now uses emerald accent.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Heading display</strong> — empty headings now appear as section headers in the expanded view. Sub-headings visually indented with proper parent-before-child ordering.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Auto-scroll pins banner</strong> — pressing ▶ auto-pins the banner (if auto-hide is enabled) so tasks scroll visibly. Pressing ⏸ restores auto-hide. Manual pin toggle during play clears the auto-pin.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Settings scrollability</strong> — scrollbars now only appear when views are open, not on collapsed containers.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Info panel restyled</strong>: glass-styled prompt container replaces dark terminal block. Labeled sections (Format, What this does, Prompt). Copy Prompt button styled with emerald hover accent.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">LLM prompt improved</strong>: added plain-text output format spec, use case context, line conciseness rule, filler removal rule, code fence prohibition, and input→output example for better LLM compliance.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Accent color</strong>: global accent changed from purple to emerald (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#10B981</code>) across both themes (segment buttons, checkboxes, progress bar, links).</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Settings layout</strong>: reorganized top-to-bottom with sectioned labels. Scrollable with emerald scrollbar. Height matches expanded view.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Segmented button selection</strong>: active state now uses emerald underline instead of solid emerald block, matching the glass-style aesthetic.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Icon styling</strong>: Settings and Info top-row icons now render as monochrome symbols matching the other icon-row buttons.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Tutorial carousel</strong>: enriched to 17-step walkthrough covering all v0.2 features. Progress bar + step counter ("4 / 17") appear after the welcome step. Monochrome icons. Live checkbox demo at step 4 with auto-advance.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">App version</strong>: settings footer now reads the actual build version. During trial shows trial badge; after license shows version + "Licensed."</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Monitor restore</strong>: restores the correct monitor selection on startup before positioning.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Progress bar</strong>: light theme progress bar now uses emerald accent.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Heading display</strong>: empty headings now appear as section headers in the expanded view. Sub-headings visually indented with proper parent-before-child ordering.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Auto-scroll pins banner</strong>: pressing ▶ auto-pins the banner (if auto-hide is enabled) so tasks scroll visibly. Pressing ⏸ restores auto-hide. Manual pin toggle during play clears the auto-pin.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Settings scrollability</strong>: scrollbars now only appear when views are open, not on collapsed containers.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-hide/reveal freeze</strong> — fixed a glitch where the banner would get stuck in a faded state due to a stale internal timer. Reveal now works reliably.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Heading hierarchy</strong> — parent headings now always appear before child headings in correct file order. Sub-headings visually indented and dimmer. Banner shows root heading with drill-down breadcrumb.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Drag into empty sections</strong> — dropping a task into an empty heading section now works correctly, landing the task under the right heading.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Opacity setting</strong> — background opacity now works without affecting text readability. Text stays fully opaque at all opacity levels.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Add-task input persistence</strong> — the "Add task" input stays fixed at the top of the expanded view while only the task list scrolls.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Expanded-view scroll</strong> — clicking a task in the expanded view no longer snaps scroll to the top. Scroll position is saved and restored.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-updater</strong> — the auto-update check now runs on app startup as intended.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-hide/reveal freeze</strong>: fixed a glitch where the banner would get stuck in a faded state due to a stale internal timer. Reveal now works reliably.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Heading hierarchy</strong>: parent headings now always appear before child headings in correct file order. Sub-headings visually indented and dimmer. Banner shows root heading with drill-down breadcrumb.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Drag into empty sections</strong>: dropping a task into an empty heading section now works correctly, landing the task under the right heading.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Opacity setting</strong>: background opacity now works without affecting text readability. Text stays fully opaque at all opacity levels.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Add-task input persistence</strong>: the "Add task" input stays fixed at the top of the expanded view while only the task list scrolls.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Expanded-view scroll</strong>: clicking a task in the expanded view no longer snaps scroll to the top. Scroll position is saved and restored.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Auto-updater</strong>: the auto-update check now runs on app startup as intended.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-red-500 uppercase tracking-wider mb-3">Removed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-red-500/30"><strong class="text-zinc-200">"Always hide (show on hover)" checkbox</strong> — redundant with pin toggle in icon row</li>
-            <li class="pl-4 border-l-2 border-red-500/30"><strong class="text-zinc-200">Toggle Visibility shortcut</strong> — redundant with auto-hide and pin behavior</li>
+            <li class="pl-4 border-l-2 border-red-500/30"><strong class="text-zinc-200">"Always hide (show on hover)" checkbox</strong>: redundant with pin toggle in icon row</li>
+            <li class="pl-4 border-l-2 border-red-500/30"><strong class="text-zinc-200">Toggle Visibility shortcut</strong>: redundant with auto-hide and pin behavior</li>
           </ul>
         </div>
       </div>
@@ -486,28 +486,28 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-update support</strong> — integrated auto-update system with signature verification. Endpoint at <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">https://nudgehud.work/updater.json</code>.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">License activation system</strong> — license key activation with machine-binding to prevent sharing.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">License paywall UI</strong> — full-screen card modal on first launch (400×380px). Emerald accent for button and link. White card with rounded corners and drop shadow.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Machine identifier</strong> — binds license activations to the device.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-update support</strong>: integrated auto-update system with signature verification. Endpoint at <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">https://nudgehud.work/updater.json</code>.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">License activation system</strong>: license key activation with machine-binding to prevent sharing.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">License paywall UI</strong>: full-screen card modal on first launch (400×380px). Emerald accent for button and link. White card with rounded corners and drop shadow.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Machine identifier</strong>: binds license activations to the device.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Accent color</strong> — license flow button and link changed from purple to emerald.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Auto-updater integration</strong> — auto-updater plugin integrated into the app build pipeline.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Dependencies streamlined</strong> — added HTTP and system identification libraries; removed heavier alternatives to keep the footprint light.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">npm dependencies</strong> — added updater plugin package.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Accent color</strong>: license flow button and link changed from purple to emerald.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Auto-updater integration</strong>: auto-updater plugin integrated into the app build pipeline.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Dependencies streamlined</strong>: added HTTP and system identification libraries; removed heavier alternatives to keep the footprint light.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">npm dependencies</strong>: added updater plugin package.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License activation format</strong> — fixed payload encoding to match the license server's expected format.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">"Box-in-box" visual artifact</strong> — cleaned up the license wall layout so only the card is visible, no nested container artifacts.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">License activation format</strong>: fixed payload encoding to match the license server's expected format.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">"Box-in-box" visual artifact</strong>: cleaned up the license wall layout so only the card is visible, no nested container artifacts.</li>
           </ul>
         </div>
       </div>
@@ -527,36 +527,36 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">"Create New" button</strong> — opens native save dialog, writes a markdown template with formatting instructions to the chosen path.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">"Add Task" input field</strong> — at the bottom of the expanded view. Type and press Enter or click + to append a task under the current heading section.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-classification</strong> — detects <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code> (task), <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code> (bullet), <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">##</code> (heading), numbered lists. Defaults to action task.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Numbered list support</strong> — <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">1. Item</code> syntax now renders as numbered, without checkbox or bullet.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Pin toggle</strong> — toggles between auto-hide and pinned mode with visible icon swap.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">File creation</strong> — writes the default markdown template to disk.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Append task</strong> — inserts a formatted task line under the current heading section.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Smart insert</strong> — finds the correct insert point under the current heading context.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">"Create New" button</strong>: opens native save dialog, writes a markdown template with formatting instructions to the chosen path.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">"Add Task" input field</strong>: at the bottom of the expanded view. Type and press Enter or click + to append a task under the current heading section.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-classification</strong>: detects <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code> (task), <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code> (bullet), <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">##</code> (heading), numbered lists. Defaults to action task.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Numbered list support</strong>: <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">1. Item</code> syntax now renders as numbered, without checkbox or bullet.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Pin toggle</strong>: toggles between auto-hide and pinned mode with visible icon swap.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">File creation</strong>: writes the default markdown template to disk.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Append task</strong>: inserts a formatted task line under the current heading section.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Smart insert</strong>: finds the correct insert point under the current heading context.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-amber-500 uppercase tracking-wider mb-3">Fixed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad scroll sensitivity</strong> — fixed multi-task skipping from momentum scroll events with debouncing and navigation locking.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Navigation stuck at heading boundaries</strong> — navigation lock now releases on animation completion instead of a fixed timeout, eliminating race conditions.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Bullet point UI</strong> — bullets now render as clean dots without checkbox borders, in both the banner and expanded view.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">macOS white shadow during auto-hide</strong> — removed border and shadow from the faded state.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">macOS navigation buttons hidden</strong> — navigation arrows now stay visible and properly layered in all layouts.</li>
-            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">macOS autohide not reopening</strong> — increased hover detection area for reliable mouse response on macOS.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Trackpad scroll sensitivity</strong>: fixed multi-task skipping from momentum scroll events with debouncing and navigation locking.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Navigation stuck at heading boundaries</strong>: navigation lock now releases on animation completion instead of a fixed timeout, eliminating race conditions.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">Bullet point UI</strong>: bullets now render as clean dots without checkbox borders, in both the banner and expanded view.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">macOS white shadow during auto-hide</strong>: removed border and shadow from the faded state.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">macOS navigation buttons hidden</strong>: navigation arrows now stay visible and properly layered in all layouts.</li>
+            <li class="pl-4 border-l-2 border-amber-500/30"><strong class="text-zinc-200">macOS autohide not reopening</strong>: increased hover detection area for reliable mouse response on macOS.</li>
           </ul>
         </div>
 
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">LLM prompt</strong> — now instructs the model to scan input and auto-generate headings.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Hide button repurposed</strong> — now toggles Pin mode with visible icon swap. When pinned, auto-hide is suppressed and the banner stays visible.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Scroll navigation lock</strong> — tightened timing so lock engages synchronously at wheel entry, preventing race conditions.</li>
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Banner layout</strong> — stabilized for consistent navigation control visibility across all window sizes.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">LLM prompt</strong>: now instructs the model to scan input and auto-generate headings.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Hide button repurposed</strong>: now toggles Pin mode with visible icon swap. When pinned, auto-hide is suppressed and the banner stays visible.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Scroll navigation lock</strong>: tightened timing so lock engages synchronously at wheel entry, preventing race conditions.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Banner layout</strong>: stabilized for consistent navigation control visibility across all window sizes.</li>
           </ul>
         </div>
       </div>
@@ -574,13 +574,13 @@
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Product branding</strong> — name changed to "Nudge"; integrated brand identity across icons and window title</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Product branding</strong>: name changed to "Nudge"; integrated brand identity across icons and window title</li>
           </ul>
         </div>
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">GitHub Actions CI/CD workflow</strong> — automated release builds for macOS and Windows triggered by version tags.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">GitHub Actions CI/CD workflow</strong>: automated release builds for macOS and Windows triggered by version tags.</li>
           </ul>
         </div>
       </div>
@@ -598,7 +598,7 @@
         <div>
           <h3 class="text-sm font-semibold text-blue-500 uppercase tracking-wider mb-3">Changed</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Rust parser upgraded</strong> — tasks now classified into 3 display modes: action (checkbox), bullet (dot), plain text (no indicator). Previously all tasks rendered as checkboxes.</li>
+            <li class="pl-4 border-l-2 border-blue-500/30"><strong class="text-zinc-200">Rust parser upgraded</strong>: tasks now classified into 3 display modes: action (checkbox), bullet (dot), plain text (no indicator). Previously all tasks rendered as checkboxes.</li>
           </ul>
         </div>
       </div>
@@ -616,18 +616,18 @@
         <div>
           <h3 class="text-sm font-semibold text-emerald-500 uppercase tracking-wider mb-3">Added</h3>
           <ul class="space-y-2 text-zinc-400">
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Initial release</strong> — Nudge ambient HUD</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Tauri v2 shell</strong> — Rust backend with vanilla TypeScript frontend, no framework runtime</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">4-pass task parser</strong> — supports 4 mixed formats: classic brackets (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">h1:</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code>), asterisk bullets (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code>), underlined sections (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">----</code>), and markdown headings/checkboxes (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code>).</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">4 views</strong> — banner (always-on-top HUD), settings (theme/opacity/position/width/monitor), expanded (full task list), info (LLM prompt library)</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">14-step tutorial system</strong> — barrel-roll animated walkthrough shown when no file is loaded</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-hide</strong> — banner shrinks to 2px after configurable delay; restores on mouse hover</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Multi-monitor support</strong> — select target monitor, position presets (top-left/center/right) calculated in absolute physical coordinates</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Light/dark themes</strong> — 22 customizable style properties per theme with glass-effect styling.</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Progress bar and task counter</strong> — optional overlay showing completed/total</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">LLM prompt library</strong> — expandable format templates with copy-to-clipboard</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">File I/O</strong> — toggle tasks in-place (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code> ↔ <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[x]</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code> ↔ <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [x]</code>), open in native editor</li>
-            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">State persistence</strong> — settings are saved to local app storage on every change.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Initial release</strong>: Nudge ambient HUD</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Tauri v2 shell</strong>: Rust backend with vanilla TypeScript frontend, no framework runtime</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">4-pass task parser</strong>: supports 4 mixed formats: classic brackets (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">h1:</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code>), asterisk bullets (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">*</code>), underlined sections (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">----</code>), and markdown headings/checkboxes (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">#</code>/<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code>).</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">4 views</strong>: banner (always-on-top HUD), settings (theme/opacity/position/width/monitor), expanded (full task list), info (LLM prompt library)</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">14-step tutorial system</strong>: barrel-roll animated walkthrough shown when no file is loaded</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Auto-hide</strong>: banner shrinks to 2px after configurable delay; restores on mouse hover</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Multi-monitor support</strong>: select target monitor, position presets (top-left/center/right) calculated in absolute physical coordinates</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Light/dark themes</strong>: 22 customizable style properties per theme with glass-effect styling.</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">Progress bar and task counter</strong>: optional overlay showing completed/total</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">LLM prompt library</strong>: expandable format templates with copy-to-clipboard</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">File I/O</strong>: toggle tasks in-place (<code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[ ]</code> ↔ <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">[x]</code>, <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [ ]</code> ↔ <code class="bg-zinc-800 px-1.5 py-0.5 rounded text-sm text-zinc-300">- [x]</code>), open in native editor</li>
+            <li class="pl-4 border-l-2 border-emerald-500/30"><strong class="text-zinc-200">State persistence</strong>: settings are saved to local app storage on every change.</li>
           </ul>
         </div>
       </div>
