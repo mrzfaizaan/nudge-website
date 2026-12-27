@@ -55,3 +55,9 @@ productImage*.png
 favicon_check.png
 master-icon.png
 logo-animation.zip
+
+# Video production (Cinetic / Remotion)
+video-src/node_modules/
+video-src/out/
+video-src/public/sfx/
+video-src/public/music/

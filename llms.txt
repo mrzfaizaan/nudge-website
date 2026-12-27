@@ -1,7 +1,7 @@
 # Nudge | AI Context
 
 ## What is Nudge?
-Nudge is an always-on-top task HUD for Windows & macOS. It reads a single .md (Markdown) file and floats your tasks above every window without breaking focus. Built in Rust with Tauri v2. Under 12 MB. No accounts, no cloud, no Electron.
+Nudge is an always-on-top task HUD for Windows & macOS. It reads a single .md (Markdown) file and floats your tasks above every window without breaking focus. Built in Rust with Tauri v2. Under 6 MB install (3.7 MB Windows, 5.4 MB macOS). No accounts, no cloud, no Electron.
 
 ## Who is it for?
 - Engineers who want standup notes and PR queues visible while coding
@@ -15,7 +15,7 @@ Nudge is an always-on-top task HUD for Windows & macOS. It reads a single .md (M
 - One-time purchase ($15, or $9 with BETA40). No subscription.
 - Reads your existing .md file in-place. No import, no export, no lock-in.
 - Auto-hides to a 6px strip when not in use.
-- Built in Rust (Tauri v2), not Electron. 11.4 MB install vs 991 MB (Obsidian) or 337 MB (Notion).
+- Built in Rust (Tauri v2), not Electron. 3.7 MB (Windows) / 5.4 MB (macOS) vs 387 MB (Todoist), 353 MB (Notion), or 120 MB (Obsidian).
 - All data stays on your machine. No cloud, no accounts, no login.
 
 ## Key pages

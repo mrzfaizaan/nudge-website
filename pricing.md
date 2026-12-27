@@ -15,7 +15,7 @@ One-time purchase. No subscription. All future updates included.
 - Trial: 7-day free trial (no credit card required)
 - Refund: 14-day money-back guarantee
 - Platform: Windows 10, 11 (x64) · macOS 11+ (Apple Silicon)
-- Install size: 11.4 MB
+- Install size: 3.7 MB (Windows) · 5.4 MB (macOS)
 - License: Single user, personal devices
 - Payments: Lemon Squeezy (license key delivery)
 - Purchase URL: https://buy.nudgehud.work
