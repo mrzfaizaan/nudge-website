@@ -9,29 +9,34 @@ import { TIMELINE } from '../timeline';
 export const Scene2And3Hud: React.FC = () => {
   const f = useCurrentFrame();
 
-  // Beat 2 (144..286): Wide desktop view -> smooth pan & macro zoom onto left side of banner (256..292)
-  // Beat 3 (286..546): Lateral horizontal pan left-to-right across checkbox -> next -> ghost toggle
-  const macroIn = at(f, 256, 36, ease.inOut);
-  const lateralPan = at(f, 370, 38, ease.inOut);
+  // Beat 2 (118..237): Wide desktop view -> brisk 20f macro zoom onto banner (217..237)
+  // Beat 3 (237..521): Check (278) -> brisk 22f Pan -> Roll (348) -> 6px strip zoom-out hold (418..511)
+  const CHECK_F = 278;
+  const ROLL_F = 348;
+  const GHOST_F = 418;
 
-  const idleRaw = live(f, { start: TIMELINE.b2Start, drift: 5, push: 0.012, roll: 0.04, seed: 2, fps: 30 });
-  const idleW = at(f, TIMELINE.b2Start, 18, ease.out) * (1 - at(f, TIMELINE.b3End - 24, 18, ease.inOut));
+  const arriveGlide = at(f, TIMELINE.b2Start, 99, ease.inOut);
+  const macroIn = at(f, 217, 20, ease.inOut);
+  const lateralPan = at(f, 314, 22, ease.inOut);
+  const ghostZoomOut = f >= GHOST_F + 4 ? at(f, GHOST_F + 4, 22, ease.inOut) : 0;
 
-  const camZoom = logScale(1.0, 1.38, macroIn) * (1 + (idleRaw.scale - 1) * idleW * 0.7);
+  const idleRaw = live(f, { start: TIMELINE.b2Start, drift: 5, push: 0.014, roll: 0.04, seed: 2, fps: 30 });
+  const idleW = at(f, TIMELINE.b2Start, 14, ease.out) * (1 - at(f, TIMELINE.b3End - 18, 12, ease.inOut));
+
+  const preMacroZoom = logScale(1.0, 1.06, arriveGlide);
+  const macroZoom = logScale(preMacroZoom, 1.38, macroIn);
+  const camZoom = mix(ghostZoomOut, macroZoom, 1.0) * (1 + (idleRaw.scale - 1) * idleW * 0.65);
   const minSafeY = -540 * (1 - 1 / camZoom);
-  const camY = Math.min(minSafeY, mix(macroIn, 0, -146) + Math.min(0, idleRaw.y * idleW * 0.35));
-  const targetPanX = mix(lateralPan, -195, 195);
-  const camX = mix(macroIn, 0, targetPanX) + idleRaw.x * idleW * 0.45;
+  const macroCamY = mix(macroIn, mix(arriveGlide, 0, -24), -146);
+  const camY = Math.min(minSafeY, mix(ghostZoomOut, macroCamY, 0) + Math.min(0, idleRaw.y * idleW * 0.35));
+  const panTargetX = mix(lateralPan, -195, 195);
+  const macroCamX = mix(macroIn, mix(arriveGlide, 0, -22), panTargetX);
+  const camX = mix(ghostZoomOut, macroCamX, 0) + idleRaw.x * idleW * 0.45;
   const camRz = idleRaw.rotate * idleW * 0.25;
 
-  // Dock slide-in right as Push lands at 144
+  // Dock slide-in right as Push lands at 118
   const dockP = approach(f, TIMELINE.b2Start - 2, 4.2);
   const bannerY = mix(dockP, -130, 34);
-
-  // Beat 3 unhurried interaction timings (12-14f hover settle BEFORE every click, 38-44f hold after)
-  const CHECK_F = 330;
-  const ROLL_F = 416;
-  const GHOST_F = 482;
 
   const pitchChecked = f >= CHECK_F && f < ROLL_F + 10;
   const pctClimb = at(f, CHECK_F, 20, ease.out);
@@ -44,37 +49,39 @@ export const Scene2And3Hud: React.FC = () => {
   let completed = pitchChecked;
   let roll: NudgeRollState | undefined;
 
-  if (f >= ROLL_F && f < ROLL_F + 20) {
+  if (f >= ROLL_F && f < ROLL_F + 18) {
     roll = {
       outgoingText: NUDGE_COPY.tasks.pitchDeck,
       incomingText: NUDGE_COPY.tasks.proposalMaya,
-      progress: (f - ROLL_F) / 20,
+      progress: (f - ROLL_F) / 18,
       dir: 'next',
     };
-    completed = f - ROLL_F <= 10;
-  } else if (f >= ROLL_F + 20) {
+    completed = f - ROLL_F <= 9;
+  } else if (f >= ROLL_F + 18) {
     taskText = NUDGE_COPY.tasks.proposalMaya;
     completed = false;
   }
 
-  const ghostProgress = f >= GHOST_F ? approach(f, GHOST_F, 4.5) : 0;
+  const ghostProgress = f >= GHOST_F ? approach(f, GHOST_F, 4.8) : 0;
 
-  // Pre-click hover settle highlight + press dip
-  const checkHover = f >= 316 && f <= CHECK_F + 8;
-  const nextHover = f >= 404 && f <= ROLL_F + 8;
-  const ghostHover = f >= 470 && f <= GHOST_F + 8;
+  // Pre-click 12f hover settle highlight + press dip
+  const checkHover = f >= 266 && f <= CHECK_F + 8;
+  const nextHover = f >= 336 && f <= ROLL_F + 8;
+  const ghostHover = f >= 406 && f <= GHOST_F + 6;
 
   const checkDip = f >= CHECK_F - 2 && f <= CHECK_F + 6 ? 1 : 0;
   const nextDip = f >= ROLL_F - 2 && f <= ROLL_F + 6 ? 1 : 0;
   const ghostDip = f >= GHOST_F - 2 && f <= GHOST_F + 6 ? 1 : 0;
   const activeControl = checkHover ? 'checkbox' : nextHover ? 'next' : ghostHover ? 'pin' : null;
 
-  // Slide deck subtly softens during macro check/roll, then brightens cleanly as Ghost fades the banner
-  const deckGhostReveal = f >= GHOST_F ? at(f, GHOST_F, 14, ease.out) : 0;
-  const deckOpacity = mix(macroIn, 0.94, 0.34) + deckGhostReveal * 0.56;
+  // Slide deck softens subtly during macro check/roll, then opens full-brightness centered under the 6px strip
+  const deckGhostReveal = f >= GHOST_F ? at(f, GHOST_F, 16, ease.out) : 0;
+  const deckOpacity = mix(macroIn, 0.94, 0.34) + deckGhostReveal * 0.66;
+  const deckX = mix(ghostZoomOut, mix(arriveGlide, 920, 885), 690);
+  const deckY = mix(ghostZoomOut, 255, 200);
 
-  const showSubline = f >= TIMELINE.b2Start + 16 && f < TIMELINE.b2End - 2;
-  const subFade = at(f, TIMELINE.b2Start + 16, 12, ease.out) * (1 - at(f, TIMELINE.b2End - 18, 14, ease.inOut));
+  const showSubline = f >= TIMELINE.b2Start + 10 && f < TIMELINE.b2End - 2;
+  const subFade = at(f, TIMELINE.b2Start + 10, 10, ease.out) * (1 - at(f, TIMELINE.b2End - 14, 12, ease.inOut));
 
   return (
     <AbsoluteFill>
@@ -85,9 +92,9 @@ export const Scene2And3Hud: React.FC = () => {
           activeFile={NUDGE_COPY.workspaceFile}
           timeLabel="Tue 9:41 AM"
         >
-          {/* Slide deck work window offset cleanly to the right column so left macro type stays high-contrast */}
-          <At x={885} y={255} anchor="topleft">
-            <div style={{ opacity: Math.min(0.95, deckOpacity) }}>
+          {/* Real presentation workspace shifts neatly under the 6px hairline strip during 3C hold */}
+          <At x={deckX} y={deckY} anchor="topleft">
+            <div style={{ opacity: Math.min(1, deckOpacity) }}>
               <SlideDeckWindow theme="dark" width={960} height={620} title="Q3_Launch_Deck.slides" />
             </div>
           </At>
@@ -112,46 +119,48 @@ export const Scene2And3Hud: React.FC = () => {
             />
           </At>
 
-          {/* Unhurried pointer: glide 20f -> pause/settle 12-14f -> click -> hold 20f before moving */}
+          {/* Unhurried pointer: glide 17-18f -> 12f hover settle -> click -> moves cleanly off 6px strip on 3C */}
           <Pointer
-            start={296}
-            exitAt={TIMELINE.b3End - 22}
+            start={248}
+            exitAt={506}
             clicks={[CHECK_F, ROLL_F, GHOST_F]}
             size={38}
             ring={BRAND.emerald}
             keys={[
-              { f: 296, x: 740, y: 230 },
-              { f: 316, x: 572, y: 143, curve: ease.inOut },
-              { f: CHECK_F + 24, x: 572, y: 143 },
-              { f: 404, x: 1306, y: 152, curve: ease.inOut },
-              { f: ROLL_F + 24, x: 1306, y: 152 },
-              { f: 470, x: 1242, y: 60, curve: ease.inOut },
-              { f: TIMELINE.b3End - 22, x: 1242, y: 60 },
+              { f: 248, x: 740, y: 230 },
+              { f: 266, x: 572, y: 143, curve: ease.inOut },
+              { f: CHECK_F + 20, x: 572, y: 143 },
+              { f: 336, x: 1306, y: 152, curve: ease.inOut },
+              { f: ROLL_F + 20, x: 1306, y: 152 },
+              { f: 406, x: 1242, y: 60, curve: ease.inOut },
+              { f: GHOST_F + 8, x: 1242, y: 60 },
+              { f: GHOST_F + 28, x: 1440, y: 510, curve: ease.inOut },
+              { f: 506, x: 1440, y: 510 },
             ]}
           />
         </OsDesktopStage>
       </Camera>
 
-      {/* Beat 2 Asymmetric Left Hero Copy */}
+      {/* Beat 2 Asymmetric Left Hero Copy + Immediate No-Cloud Reinforcement */}
       <div
         style={{
           position: 'absolute',
           left: 112,
           top: 345,
-          width: 580,
+          width: 600,
           pointerEvents: 'none',
         }}
       >
         <Words
           text={'Pinned where\nyou work'}
-          start={TIMELINE.b2Start + 4}
+          start={TIMELINE.b2Start + 2}
           by="word"
           arrive="blur"
-          dur={16}
+          dur={14}
           gap={4}
           align="left"
-          width={580}
-          leaveAt={TIMELINE.b2End - 6}
+          width={600}
+          leaveAt={TIMELINE.b2End - 4}
           accent={['work']}
           accentStyle={{ color: BRAND.emerald }}
           style={{
@@ -175,7 +184,7 @@ export const Scene2And3Hud: React.FC = () => {
               opacity: subFade,
             }}
           >
-            Always on top, above every app and tab
+            No cloud. No accounts. 100% offline above every window.
           </div>
         )}
       </div>
@@ -183,10 +192,10 @@ export const Scene2And3Hud: React.FC = () => {
       {/* Beat 3 Sequential Masked Hero Statements in unobstructed left dark zone */}
       <RiseLine
         text="Check it off"
-        at={TIMELINE.b3Start + 10}
+        at={TIMELINE.b3Start + 6}
         gap={3}
-        dur={13}
-        leaveAt={374}
+        dur={12}
+        leaveAt={314}
         size={64}
         weight={500}
         color="#FFFFFF"
@@ -195,10 +204,10 @@ export const Scene2And3Hud: React.FC = () => {
       />
       <RiseLine
         text="Roll to next"
-        at={390}
+        at={322}
         gap={3}
-        dur={13}
-        leaveAt={456}
+        dur={12}
+        leaveAt={390}
         born={BRAND.emerald}
         size={64}
         weight={500}
@@ -206,27 +215,42 @@ export const Scene2And3Hud: React.FC = () => {
         x={380}
         y={695}
       />
-      <div style={{ position: 'absolute', left: 160, top: 656, width: 440, pointerEvents: 'none' }}>
+      <div style={{ position: 'absolute', left: 96, top: 440, width: 540, pointerEvents: 'none' }}>
         <Words
-          text="Fade on hover"
-          start={468}
+          text={'Auto-hides\nto 6 px'}
+          start={404}
           by="word"
           arrive="rise"
           dur={14}
-          gap={5}
-          align="center"
-          width={440}
-          accent={['hover']}
+          gap={4}
+          align="left"
+          width={540}
+          accent={['6', 'px']}
           accentStyle={{ color: BRAND.emerald }}
           style={{
             fontFamily: fonts.inter,
             fontSize: 64,
             fontWeight: 500,
-            lineHeight: 1.15,
+            lineHeight: 1.1,
             letterSpacing: '-0.025em',
             color: '#FFFFFF',
           }}
         />
+        {f >= 420 && (
+          <div
+            style={{
+              marginTop: 18,
+              fontFamily: fonts.inter,
+              fontSize: 25,
+              fontWeight: 420,
+              lineHeight: 1.38,
+              color: '#9EB0B6',
+              opacity: at(f, 420, 14, ease.out),
+            }}
+          >
+            Full workspace stays clear until you hover
+          </div>
+        )}
       </div>
     </AbsoluteFill>
   );

@@ -8,16 +8,16 @@ import { TIMELINE } from '../timeline';
 export const Scene1Problem: React.FC = () => {
   const f = useCurrentFrame();
 
-  const push = at(f, 0, TIMELINE.b1End - 18, ease.out);
+  const push = at(f, 0, TIMELINE.b1End - 10, ease.out);
   const idleRaw = live(f, { start: 0, drift: 6, push: 0.012, roll: 0.05, seed: 1, fps: 30 });
-  const idleWeight = at(f, 6, 18, ease.out) * (1 - at(f, TIMELINE.b1End - 24, 18, ease.inOut));
+  const idleWeight = at(f, 6, 16, ease.out) * (1 - at(f, TIMELINE.b1End - 18, 12, ease.inOut));
   const camZoom = mix(push, 1.0, 1.028) * (1 + (idleRaw.scale - 1) * idleWeight);
   const camX = idleRaw.x * idleWeight;
   const camY = Math.min(-540 * (1 - 1 / camZoom), idleRaw.y * idleWeight);
   const camRz = idleRaw.rotate * idleWeight;
 
-  // Deliberate single click at f86 (arrive f74, settle 12f, hold calmly until Push turn)
-  const CLICK_F = 86;
+  // Deliberate single click at f68 (glide 38..56, settle 12f -> click f68 -> hold until 10f Push at f108)
+  const CLICK_F = 68;
 
   return (
     <AbsoluteFill>
@@ -33,16 +33,16 @@ export const Scene1Problem: React.FC = () => {
           </At>
 
           <Pointer
-            start={44}
-            exitAt={TIMELINE.b1End - 16}
+            start={38}
+            exitAt={TIMELINE.b1End - 12}
             clicks={[CLICK_F]}
             size={38}
             ring={BRAND.emerald}
             keys={[
-              { f: 44, x: 1180, y: 740 },
-              { f: 72, x: 930, y: 550, curve: ease.inOut },
-              { f: CLICK_F + 22, x: 930, y: 550 },
-              { f: TIMELINE.b1End - 16, x: 1010, y: 590, curve: ease.out },
+              { f: 38, x: 1180, y: 740 },
+              { f: 56, x: 930, y: 550, curve: ease.inOut },
+              { f: CLICK_F + 20, x: 930, y: 550 },
+              { f: TIMELINE.b1End - 12, x: 990, y: 580, curve: ease.out },
             ]}
           />
         </OsDesktopStage>

@@ -4,21 +4,21 @@ export const BEAT_FRAMES = 11.84; // 76 BPM half-time lo-fi groove (~23.68 f/bar
 
 export const TIMELINE = {
   b1Start: 0,
-  b1End: 144,   // 4.80 s  — Problem -> Push up into desktop
-  b2Start: 144,
-  b2End: 286,   // 9.53 s  — Nudge docks cleanly -> pan/zoom to banner left
-  b3Start: 286,
-  b3End: 546,   // 18.20 s — Sequential Check (330) -> Roll (416) -> Ghost (482)
-  b4Start: 546,
-  b4End: 712,   // 23.73 s — Dark Markdown file live sync (620)
-  b5Start: 712,
-  b5End: 925,   // 30.83 s — Expand -> Quick-add (810) -> Drag reorder (850..886)
-  b6Start: 925,
-  b6Close: 1055, // 35.17 s — Proof check-off (968) + Data Compare -> Lockup
+  b1End: 118,   // 3.93 s  — Beat 10: Cloud bloat -> 10f Push up into desktop
+  b2Start: 118,
+  b2End: 237,   // 7.90 s  — Beat 20: Pinned + No-cloud arrival -> fast zoom to banner
+  b3Start: 237,
+  b3End: 521,   // 17.37 s — Beat 44: Check (278) -> Roll (348) -> 6px Hold (418..511)
+  b4Start: 521,
+  b4End: 663,   // 22.10 s — Beat 56: Dark offline Markdown live sync (576)
+  b5Start: 663,
+  b5End: 852,   // 28.40 s — Beat 72: Expand (681) -> Quick-add (749) -> Drag (783..815)
+  b6Start: 852,
+  b6Close: 1042, // 34.73 s — Beat 88: Check (886) + Bloat vs No-Cloud (947) -> Trial + $9 Lockup
   total: 1140,  // 38.00 s exact
 } as const;
 
-export const JOINS = [0, 144, 286, 546, 712, 925] as const;
+export const JOINS = [0, 118, 237, 521, 663, 852] as const;
 
 export const T = {
   ...TIMELINE,
